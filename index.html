@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clínica Harmonie</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Poppins', sans-serif; background: #fffaf2; color: #5e4a3b; }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px;
+      background: #fff8e6;
+      flex-wrap: wrap;
+    }
+    header h1 img { height: 50px; }
+    header nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    header nav a {
+      color: #5e4a3b;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 30px;
+      padding: 40px 20px;
+      text-align: center;
+    }
+    .hero-text { max-width: 500px; }
+    .hero-text h1 { font-size: 1.8rem; margin-bottom: 10px; }
+    .hero-text p { font-size: 1rem; margin-bottom: 20px; }
+    .hero-text button {
+      background: #c4895e;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .hero-text button a { color: white; text-decoration: none; }
+
+    .section { padding: 40px 20px; }
+    .section h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 1.5rem;
+    }
+
+ .procedimentos {
+  display: flex;
+  overflow-x: auto;
+  gap: 20px;
+  padding: 20px;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+}
+
+.card {
+  flex: 0 0 calc(33.33% - 20px); /* 3 por linha no desktop */
+  background: #fff6e6;
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+  scroll-snap-align: start;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  transition: transform 0.3s ease;
+}
+
+.card img {
+  width: 80px;
+  margin-bottom: 10px;
+}
+
+.card h3 {
+  margin: 10px 0;
+}
+
+/* 👉 Mobile: 1 card por vez */
+@media (max-width: 768px) {
+  .card {
+    flex: 0 0 100%;
+  }
+}
+
+    .surgeons-section {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+    .surgeon-card {
+      position: relative;
+      width: 280px;
+      height: 280px;
+      overflow: hidden;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+    .surgeon-card:hover { transform: translateY(-5px); }
+    .surgeon-img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .surgeon-hover {
+      position: absolute;
+      inset: 0;
+      background-color: rgba(255, 255, 255, 0.96);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      text-align: center;
+      transform: translateY(100%);
+      transition: transform 0.3s ease;
+    }
+    .surgeon-card:hover .surgeon-hover { transform: translateY(0); }
+    .surgeon-name {
+      font-weight: bold;
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      color: #6c347c;
+    }
+    .surgeon-hover p { font-size: 0.9rem; margin: 4px 0; }
+
+    .location {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      padding: 40px 20px;
+    }
+    .location-info {
+      max-width: 300px;
+      text-align: center;
+    }
+    .location button {
+      background: #c4895e;
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 6px;
+      margin-top: 10px;
+    }
+    .location button a { color: white; text-decoration: none; }
+
+    .footer {
+      background: #fff8e6;
+      text-align: center;
+      padding: 20px;
+      font-size: 13px;
+      color: #7e6b5b;
+    }
+
+    @media (max-width: 768px) {
+      .hero-text h1 { font-size: 1.5rem; }
+      .hero-text p { font-size: 0.95rem; }
+      header { flex-direction: column; align-items: flex-start; gap: 10px; }
+      header nav { justify-content: center; }
+    }
+
+    .menu-toggle {
+  display: none;
+  background: none;
+  font-size: 28px;
+  border: none;
+  color: #5e4a3b;
+  cursor: pointer;
+}
+
+/* Estilo base para o nav */
+.nav-links {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+/* MOBILE MENU */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    background-color: #fff8e6;
+    padding: 10px 20px;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+.container-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.container-topo h1 img {
+  height: 50px;
+}
+
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .container-topo {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    background-color: #fff8e6;
+    padding: 10px 20px;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+}
+
+.logo-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 40px;
+}
+
+.logo-nav h1 {
+  flex-shrink: 0;
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+}
+
+  </style>
+</head>
+<body>
+<header>
+  <div class="container-topo">
+    <div class="logo-nav">
+      <h1><img src="img/logo.png" alt="Logo"></h1>
+      <nav class="nav-links">
+        <a href="#hero">Home</a>
+        <a href="#procedimentos">Procedimentos</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#cirurgioes">Cirurgiões</a>
+        <a href="#localizacao">Localização</a>
+      </nav>
+    </div>
+    <button class="menu-toggle" aria-label="Abrir menu">&#9776;</button>
+  </div>
+</header>
+
+
+  <section class="hero" id="hero">
+    <div class="hero-text">
+      <h1>Transforme sua autoestima com segurança e excelência.</h1>
+      <p>Procedimentos realizados por cirurgiões especializados, com foco na naturalidade, saúde e bem-estar.</p>
+      <button><a href="#localizacao">Agende sua avaliação gratuita</a></button>
+    </div>
+    <img src="img/paciente.png" alt="Paciente sorrindo" style="border-radius: 50% 50% 0 0; width: 300px;">
+  </section>
+
+  <section class="section" id="sobre">
+    <h2>Sobre a Clínica</h2>
+    <p style="text-align: center; max-width: 600px; margin: auto;">A Clínica Harmonie oferece um atendimento humanizado e especializado em cirurgia plástica estética e reparadora. Unimos tecnologia, segurança e sensibilidade para proporcionar resultados naturais e seguros.</p>
+  </section>
+
+  <section class="section" id="procedimentos">
+    <h2>Nossos Procedimentos</h2>
+    <div class="procedimentos">
+      <div class="card">
+        <img src="img/lipoaspiracao.png" alt="">
+        <h3>Lipoaspiração HD</h3>
+        <p>Redefinição corporal com técnica de alta definição.</p>
+      </div>
+      <div class="card">
+        <img src="img/reducao-mamaria.png" alt="">
+        <h3>Prótese de Mama</h3>
+        <p>Realce do contorno com harmonia e proporção.</p>
+      </div>
+      <div class="card">
+        <img src="img/abdomen.png" alt="">
+        <h3>Abdominoplastia</h3>
+        <p>Remodelação do abdômen com segurança e estética.</p>
+      </div>
+      <div class="card">
+        <img src="img/pubis.png" alt="">
+        <h3>Cirurgia Íntima</h3>
+        <p>Procedimentos discretos para o conforto e autoestima.</p>
+      </div>
+      <div class="card">
+        <img src="img/otorrinolaringologia.png" alt="">
+        <h3>Rinoplastia Estruturada</h3>
+        <p>Equilíbrio facial preservando a naturalidade.</p>
+      </div>
+    </div>
+  </section>
+
+  <h2 style="text-align:center">Nossos Cirurgiões</h2>
+  <section class="surgeons-section" id="cirurgioes">
+    <div class="surgeon-card">
+      <img class="surgeon-img" src="img/Leonardo.png" alt="Dr. Leonardo Vieira">
+      <div class="surgeon-hover">
+        <div class="surgeon-name">Dr. Leonardo Vieira</div>
+        <p><strong>CRM:</strong> SP-123456</p>
+        <p>“Cada cirurgia deve respeitar a essência e singularidade de cada paciente.”</p>
+      </div>
+    </div>
+
+    <div class="surgeon-card">
+      <img class="surgeon-img" src="img/mariana.png" alt="Dra. Mariana Salles">
+      <div class="surgeon-hover">
+        <div class="surgeon-name">Dra. Mariana Salles</div>
+        <p><strong>CRM:</strong> SP-654321</p>
+        <p>“Beleza é consequência de saúde, segurança e confiança.”</p>
+      </div>
+    </div>
+
+    <div class="surgeon-card">
+      <img class="surgeon-img" src="img/rafael.png" alt="Dr. Rafael Cunha">
+      <div class="surgeon-hover">
+        <div class="surgeon-name">Dr. Rafael Cunha</div>
+        <p><strong>CRM:</strong> SP-987654</p>
+        <p>“Mais do que mudar corpos, mudamos histórias com ética e empatia.”</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="location" id="localizacao">
+    <div style="width: 100%; max-width: 300px; height: 200px;">
+      <iframe
+        src="https://www.google.com/maps?q=Av.+das+Palmeiras,+123,+São+Paulo,+SP&output=embed"
+        width="100%"
+        height="100%"
+        style="border:0;"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+    <div class="location-info">
+      <h3>📍 Localização</h3>
+      <p>Av. das Palmeiras, 123 – São Paulo – SP</p>
+      <p>WhatsApp: (11) 91234-5678</p>
+      <p>Instagram: @clinicaharmonie</p>
+      <button><a href="https://api.whatsapp.com/send/?phone=5511971511587&text=Vi+seu+site+da+Clinica+Harmonie%2C+parab%C3%A9ns%21" target="_blank">Quero agendar</a></button>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>Política de Privacidade<br>
+    Desenvolvido por Susan Paschoal</p>
+  </footer>
+
+  <script>
+  const toggle = document.querySelector('.menu-toggle');
+  const nav = document.querySelector('.nav-links');
+
+  toggle.addEventListener('click', () => {
+    nav.classList.toggle('active');
+  });
+</script>
+
+</body>
+</html>
